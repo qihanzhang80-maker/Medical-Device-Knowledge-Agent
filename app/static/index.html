@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>丹美医疗 · 智能问答助手</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #f0f2f5; height: 100vh; display: flex; align-items: center; justify-content: center; }
+  .container { width: 780px; height: 92vh; background: #fff; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,.12); display: flex; flex-direction: column; overflow: hidden; }
+  header { background: linear-gradient(135deg, #1677ff 0%, #0958d9 100%); color: #fff; padding: 18px 24px; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  header .avatar { width: 40px; height: 40px; background: rgba(255,255,255,.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  header .info h2 { font-size: 16px; font-weight: 600; }
+  header .info p { font-size: 12px; opacity: .8; margin-top: 2px; }
+  header .badge { margin-left: auto; background: #52c41a; color: #fff; font-size: 11px; padding: 3px 10px; border-radius: 20px; }
+  .messages { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .messages::-webkit-scrollbar { width: 4px; }
+  .messages::-webkit-scrollbar-thumb { background: #d9d9d9; border-radius: 2px; }
+  .msg { display: flex; gap: 10px; max-width: 85%; }
+  .msg.user { align-self: flex-end; flex-direction: row-reverse; }
+  .msg .avatar { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .msg.bot .avatar { background: #e6f4ff; }
+  .msg.user .avatar { background: #1677ff; color: #fff; }
+  .msg .bubble { padding: 12px 16px; border-radius: 12px; line-height: 1.6; font-size: 14px; }
+  .msg.bot .bubble { background: #f5f5f5; color: #262626; border-radius: 2px 12px 12px 12px; }
+  .msg.user .bubble { background: #1677ff; color: #fff; border-radius: 12px 2px 12px 12px; }
+  .msg .meta { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
+  .tag { font-size: 11px; padding: 2px 8px; border-radius: 10px; font-weight: 500; }
+  .tag.intent { background: #e6f4ff; color: #1677ff; }
+  .tag.followup { background: #fff7e6; color: #d46b08; }
+  .tag.ok { background: #f6ffed; color: #389e0d; }
+  .quick { padding: 12px 20px; display: flex; gap: 8px; flex-wrap: wrap; border-top: 1px solid #f0f0f0; flex-shrink: 0; }
+  .quick span { font-size: 12px; color: #8c8c8c; align-self: center; white-space: nowrap; }
+  .quick button { font-size: 12px; padding: 5px 12px; border: 1px solid #d9d9d9; border-radius: 16px; background: #fff; color: #595959; cursor: pointer; white-space: nowrap; transition: all .2s; }
+  .quick button:hover { border-color: #1677ff; color: #1677ff; }
+  .input-area { padding: 16px 20px; border-top: 1px solid #f0f0f0; display: flex; gap: 10px; flex-shrink: 0; }
+  .input-area input { flex: 1; border: 1px solid #d9d9d9; border-radius: 8px; padding: 10px 14px; font-size: 14px; outline: none; transition: border .2s; }
+  .input-area input:focus { border-color: #1677ff; box-shadow: 0 0 0 2px rgba(22,119,255,.1); }
+  .input-area button { background: #1677ff; color: #fff; border: none; border-radius: 8px; padding: 10px 20px; font-size: 14px; cursor: pointer; transition: background .2s; white-space: nowrap; }
+  .input-area button:hover { background: #0958d9; }
+  .input-area button:disabled { background: #bfbfbf; cursor: not-allowed; }
+  .typing { display: flex; align-items: center; gap: 4px; padding: 12px 16px; background: #f5f5f5; border-radius: 2px 12px 12px 12px; width: fit-content; }
+  .dot { width: 7px; height: 7px; background: #bfbfbf; border-radius: 50%; animation: bounce .9s infinite; }
+  .dot:nth-child(2) { animation-delay: .15s; }
+  .dot:nth-child(3) { animation-delay: .3s; }
+  @keyframes bounce { 0%,60%,100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+  .welcome { text-align: center; color: #8c8c8c; font-size: 13px; padding: 20px; }
+  .welcome h3 { font-size: 16px; color: #262626; margin-bottom: 8px; }
+  pre { white-space: pre-wrap; font-family: inherit; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="avatar">🏥</div>
+    <div class="info">
+      <h2>丹美医疗 · 智能问答助手</h2>
+      <p>医疗器械产品咨询 · 资质查询 · 经销商支持</p>
+    </div>
+    <div class="badge">● 在线</div>
+  </header>
+
+  <div class="messages" id="messages">
+    <div class="welcome">
+      <h3>您好，我是丹美医疗智能助手</h3>
+      <p>可以向我咨询产品信息、规格参数、资质认证、库存情况等问题</p>
+    </div>
+  </div>
+
+  <div class="quick">
+    <span>快捷提问：</span>
+    <button onclick="ask('你们有一次性使用输液器吗？')">输液器产品</button>
+    <button onclick="ask('A100型号的规格是多少？')">A100规格</button>
+    <button onclick="ask('有没有注册证？')">查资质</button>
+    <button onclick="ask('适合ICU使用的监护设备有哪些？')">ICU设备</button>
+    <button onclick="ask('这款产品多少钱？')">价格咨询</button>
+    <button onclick="ask('我是经销商，想了解批发价格。')">经销商合作</button>
+  </div>
+
+  <div class="input-area">
+    <input id="input" type="text" placeholder="输入您的问题，按 Enter 发送..." maxlength="200" />
+    <button id="sendBtn" onclick="sendMessage()">发 送</button>
+  </div>
+</div>
+
+<script>
+const INTENT_MAP = {
+  product_inquiry: '产品查询', spec_query: '规格参数', price_query: '价格咨询',
+  qualification_check: '资质查询', stock_query: '库存查询', distributor_inquiry: '经销商合作',
+  department_fit: '科室适用', after_sales: '售后服务', unknown: '通用咨询'
+};
+
+const messages = document.getElementById('messages');
+const input = document.getElementById('input');
+const sendBtn = document.getElementById('sendBtn');
+
+input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } });
+
+function ask(text) { input.value = text; sendMessage(); }
+
+function appendMsg(role, content, meta = null) {
+  const wrap = document.createElement('div');
+  wrap.className = `msg ${role}`;
+  const icon = role === 'bot' ? '🤖' : '👤';
+  const bubbleHtml = `<div class="bubble"><pre>${escHtml(content)}</pre>${meta ? renderMeta(meta) : ''}</div>`;
+  wrap.innerHTML = `<div class="avatar">${icon}</div>${bubbleHtml}`;
+  messages.appendChild(wrap);
+  messages.scrollTop = messages.scrollHeight;
+  return wrap;
+}
+
+function renderMeta(meta) {
+  const intentLabel = INTENT_MAP[meta.intent] || meta.intent;
+  const intentTag = `<span class="tag intent">${intentLabel}</span>`;
+  const followTag = meta.needs_followup
+    ? `<span class="tag followup">⚡ 已转人工：${meta.followup_reason || ''}</span>`
+    : `<span class="tag ok">✓ 自动回复</span>`;
+  return `<div class="meta">${intentTag}${followTag}</div>`;
+}
+
+function showTyping() {
+  const wrap = document.createElement('div');
+  wrap.className = 'msg bot';
+  wrap.id = 'typing';
+  wrap.innerHTML = `<div class="avatar">🤖</div><div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>`;
+  messages.appendChild(wrap);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing');
+  if (t) t.remove();
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+async function sendMessage() {
+  const q = input.value.trim();
+  if (!q) return;
+  input.value = '';
+  sendBtn.disabled = true;
+
+  appendMsg('user', q);
+  showTyping();
+
+  try {
+    const res = await fetch('/api/chat/query', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question: q })
+    });
+    const data = await res.json();
+    removeTyping();
+    if (res.ok) {
+      appendMsg('bot', data.answer, { intent: data.intent, needs_followup: data.needs_followup, followup_reason: data.followup_reason });
+    } else {
+      appendMsg('bot', `请求失败：${data.detail || res.statusText}`);
+    }
+  } catch (err) {
+    removeTyping();
+    appendMsg('bot', `网络错误：${err.message}`);
+  }
+
+  sendBtn.disabled = false;
+  input.focus();
+}
+</script>
+</body>
+</html>

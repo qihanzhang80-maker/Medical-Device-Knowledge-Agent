@@ -1,0 +1,34 @@
+[
+  {
+    "product_name": "一次性使用输液器",
+    "registration_number": "国械注准20183140001",
+    "production_license": "粤械生产许20180001号",
+    "company_qual": "ISO 13485质量管理体系认证企业，通过广东省医疗器械生产许可",
+    "expiry_date": "2028-06-30",
+    "certification_info": {"CE": true, "ISO13485": true, "FDA": false}
+  },
+  {
+    "product_name": "多参数监护仪",
+    "registration_number": "国械注准20192210089",
+    "production_license": "粤械生产许20190023号",
+    "company_qual": "ISO 13485、ISO 9001双体系认证企业，通过欧盟CE认证和美国FDA 510(k)认证",
+    "expiry_date": "2029-03-15",
+    "certification_info": {"CE": true, "ISO13485": true, "FDA": true}
+  },
+  {
+    "product_name": "一次性使用注射器",
+    "registration_number": "国械注准20151400023",
+    "production_license": "粤械生产许20150007号",
+    "company_qual": "ISO 13485质量管理体系认证企业",
+    "expiry_date": "2027-12-31",
+    "certification_info": {"CE": true, "ISO13485": true, "FDA": false}
+  },
+  {
+    "product_name": "一次性使用吸痰管",
+    "registration_number": "国械注准20163140056",
+    "production_license": "粤械生产许20160012号",
+    "company_qual": "ISO 13485认证企业",
+    "expiry_date": "2028-09-30",
+    "certification_info": {"CE": true, "ISO13485": true}
+  }
+]

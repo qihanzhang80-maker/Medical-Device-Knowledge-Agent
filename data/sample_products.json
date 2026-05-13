@@ -1,0 +1,217 @@
+[
+  {
+    "name": "一次性使用输液器",
+    "standard_name": "一次性使用输液器",
+    "category": "输液耗材",
+    "brand": "丹美医疗",
+    "department": "普通病房,ICU,急诊",
+    "description": "用于静脉输液治疗，带精密过滤器，有效过滤微粒，保障输液安全。",
+    "scenarios": "适用于各类静脉给药场景，包括抗生素、营养液、电解质输注",
+    "status": "active",
+    "variants": [
+      {
+        "model_name": "A100",
+        "specs": {
+          "滴速调节": "有",
+          "过滤精度": "15μm",
+          "管道长度": "150cm",
+          "针头规格": "0.7×25mm",
+          "滴斗容积": "10ml"
+        },
+        "material": "医用级PVC",
+        "packaging": "100套/箱",
+        "price_range": "面议",
+        "stock_status": "in_stock"
+      },
+      {
+        "model_name": "A200",
+        "specs": {
+          "滴速调节": "有",
+          "过滤精度": "5μm",
+          "管道长度": "180cm",
+          "针头规格": "0.8×38mm",
+          "滴斗容积": "15ml",
+          "特殊设计": "无DEHP材质"
+        },
+        "material": "医用级PVC（无DEHP）",
+        "packaging": "50套/箱",
+        "price_range": "面议",
+        "stock_status": "in_stock"
+      },
+      {
+        "model_name": "A300",
+        "specs": {
+          "滴速调节": "精密调速",
+          "过滤精度": "1μm",
+          "管道长度": "200cm",
+          "针头规格": "0.8×38mm",
+          "特殊设计": "精密输液，适用化疗药物"
+        },
+        "material": "医用级聚丙烯",
+        "packaging": "20套/箱",
+        "price_range": "面议",
+        "stock_status": "low_stock"
+      }
+    ],
+    "qualification": {
+      "registration_number": "国械注准20183140001",
+      "production_license": "粤械生产许20180001号",
+      "company_qual": "ISO 13485质量管理体系认证企业",
+      "expiry_date": "2028-06-30",
+      "certification_info": {"CE": true, "ISO13485": true, "FDA": false}
+    }
+  },
+  {
+    "name": "多参数监护仪",
+    "standard_name": "床旁多参数监护仪",
+    "category": "监护设备",
+    "brand": "丹美医疗",
+    "department": "ICU,手术室,急诊,普通病房",
+    "description": "实时监测心率、血压、血氧、体温、呼吸等多项生命体征参数，配有清晰触控显示屏。",
+    "scenarios": "重症监护、术中监护、急救现场监护、普通病房日常监测",
+    "status": "active",
+    "variants": [
+      {
+        "model_name": "M500",
+        "specs": {
+          "屏幕尺寸": "12.1英寸",
+          "监测参数": "ECG, SpO2, NIBP, Temp, Resp",
+          "电池续航": "4小时",
+          "重量": "4.5kg",
+          "报警功能": "有",
+          "数据存储": "72小时趋势"
+        },
+        "material": "ABS医用塑料",
+        "packaging": "1台/箱",
+        "price_range": "面议",
+        "stock_status": "in_stock"
+      },
+      {
+        "model_name": "M800",
+        "specs": {
+          "屏幕尺寸": "15英寸触控",
+          "监测参数": "ECG, SpO2, NIBP, Temp, Resp, EtCO2",
+          "电池续航": "6小时",
+          "重量": "5.2kg",
+          "报警功能": "多级报警",
+          "数据存储": "120小时趋势",
+          "网络接口": "有线+无线"
+        },
+        "material": "ABS医用塑料+铝合金",
+        "packaging": "1台/箱",
+        "price_range": "面议",
+        "stock_status": "in_stock"
+      }
+    ],
+    "qualification": {
+      "registration_number": "国械注准20192210089",
+      "production_license": "粤械生产许20190023号",
+      "company_qual": "ISO 13485、ISO 9001双体系认证企业",
+      "expiry_date": "2029-03-15",
+      "certification_info": {"CE": true, "ISO13485": true, "FDA": true}
+    }
+  },
+  {
+    "name": "一次性使用注射器",
+    "standard_name": "一次性使用注射器",
+    "category": "注射耗材",
+    "brand": "丹美医疗",
+    "department": "全科",
+    "description": "用于皮下、肌肉、静脉注射及抽血使用，刻度清晰，推拉顺滑。",
+    "scenarios": "各类注射给药、血液样本采集、药液抽取",
+    "status": "active",
+    "variants": [
+      {
+        "model_name": "S5",
+        "specs": {
+          "容量": "5ml",
+          "针头规格": "0.7×32mm",
+          "刻度精度": "0.2ml",
+          "推杆": "三件套"
+        },
+        "material": "医用级聚丙烯",
+        "packaging": "100支/箱",
+        "price_range": "面议",
+        "stock_status": "in_stock"
+      },
+      {
+        "model_name": "S10",
+        "specs": {
+          "容量": "10ml",
+          "针头规格": "0.8×38mm",
+          "刻度精度": "0.5ml",
+          "推杆": "三件套"
+        },
+        "material": "医用级聚丙烯",
+        "packaging": "100支/箱",
+        "price_range": "面议",
+        "stock_status": "low_stock"
+      },
+      {
+        "model_name": "S20",
+        "specs": {
+          "容量": "20ml",
+          "针头规格": "0.9×38mm",
+          "刻度精度": "1ml",
+          "推杆": "两件套"
+        },
+        "material": "医用级聚丙烯",
+        "packaging": "50支/箱",
+        "price_range": "面议",
+        "stock_status": "in_stock"
+      }
+    ],
+    "qualification": {
+      "registration_number": "国械注准20151400023",
+      "production_license": "粤械生产许20150007号",
+      "company_qual": "ISO 13485质量管理体系认证企业",
+      "expiry_date": "2027-12-31",
+      "certification_info": {"CE": true, "ISO13485": true, "FDA": false}
+    }
+  },
+  {
+    "name": "一次性使用吸痰管",
+    "standard_name": "一次性使用吸痰管",
+    "category": "呼吸耗材",
+    "brand": "丹美医疗",
+    "department": "ICU,呼吸科,手术室",
+    "description": "用于气道分泌物吸引，多孔设计减少气道损伤，透明管体方便观察。",
+    "scenarios": "ICU气管切开患者、机械通气患者痰液吸引",
+    "status": "active",
+    "variants": [
+      {
+        "model_name": "ST10",
+        "specs": {
+          "外径": "3.3mm（Fr10）",
+          "长度": "53cm",
+          "开孔": "双侧孔",
+          "材质": "PVC"
+        },
+        "material": "医用级PVC",
+        "packaging": "50根/箱",
+        "price_range": "面议",
+        "stock_status": "in_stock"
+      },
+      {
+        "model_name": "ST14",
+        "specs": {
+          "外径": "4.7mm（Fr14）",
+          "长度": "53cm",
+          "开孔": "双侧孔",
+          "材质": "PVC"
+        },
+        "material": "医用级PVC",
+        "packaging": "50根/箱",
+        "price_range": "面议",
+        "stock_status": "in_stock"
+      }
+    ],
+    "qualification": {
+      "registration_number": "国械注准20163140056",
+      "production_license": "粤械生产许20160012号",
+      "company_qual": "ISO 13485认证企业",
+      "expiry_date": "2028-09-30",
+      "certification_info": {"CE": true, "ISO13485": true}
+    }
+  }
+]
